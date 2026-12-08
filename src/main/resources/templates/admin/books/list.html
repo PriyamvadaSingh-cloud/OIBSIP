@@ -1,0 +1,130 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Books | The Reading Room</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+
+<body class="admin-books-page">
+
+<header class="admin-books-header">
+    <nav>
+        <a th:href="@{/admin}" class="admin-brand">
+            <span class="admin-brand-mark">R</span>
+            The Reading Room
+        </a>
+
+        <div class="admin-nav-links">
+            <a th:href="@{/admin}">Dashboard</a>
+            <a th:href="@{/admin/books}">Manage Books</a>
+            <a th:href="@{/admin/categories}">Categories</a>
+            <a th:href="@{/}">Home</a>
+        </div>
+    </nav>
+</header>
+
+<main class="admin-books-content">
+
+    <section class="admin-books-hero">
+        <div>
+            <span class="admin-eyebrow">LIBRARY ADMINISTRATION</span>
+            <h1>Manage Books</h1>
+            <p>Add, update and manage your library collection.</p>
+        </div>
+
+        <a th:href="@{/admin/books/new}" class="admin-add-button">
+            + Add New Book
+        </a>
+    </section>
+
+    <div th:if="${successMessage}"
+         class="admin-success-message"
+         th:text="${successMessage}">
+    </div>
+
+    <section class="admin-books-panel">
+
+        <div class="admin-panel-heading">
+            <div>
+                <span class="admin-eyebrow">YOUR COLLECTION</span>
+                <h2>All Books</h2>
+            </div>
+        </div>
+
+        <div th:if="${books.empty}" class="admin-books-empty">
+            <h3>No books available</h3>
+            <p>Add your first book to get started.</p>
+            <a th:href="@{/admin/books/new}" class="admin-add-button">
+                + Add New Book
+            </a>
+        </div>
+
+        <div th:unless="${books.empty}" class="admin-table-wrapper">
+
+            <table class="admin-books-table">
+                <thead>
+                    <tr>
+                        <th>Title</th>
+                        <th>Author</th>
+                        <th>ISBN</th>
+                        <th>Category</th>
+                        <th>Total Copies</th>
+                        <th>Available</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr th:each="book : ${books}">
+                        <td class="admin-book-title"
+                            th:text="${book.title}">Book Title</td>
+
+                        <td th:text="${book.author}">Author</td>
+                        <td th:text="${book.isbn}">ISBN</td>
+                        <td th:text="${book.category.name}">Category</td>
+                        <td th:text="${book.totalCopies}">10</td>
+                        <td th:text="${book.availableCopies}">5</td>
+
+                        <td>
+                            <div class="admin-book-actions">
+
+                                <a th:href="@{/admin/books/edit/{id}(id=${book.id})}"
+                                   class="admin-edit-button">
+                                    Edit
+                                </a>
+
+                                <form th:action="@{/admin/books/deactivate/{id}(id=${book.id})}"
+                                      method="post">
+
+                                    <button type="submit"
+                                            class="admin-deactivate-button">
+                                        Deactivate
+                                    </button>
+                                </form>
+
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+        </div>
+
+    </section>
+
+    <a th:href="@{/admin}" class="admin-back-link">
+        ← Back to Dashboard
+    </a>
+
+</main>
+
+<footer class="admin-books-footer">
+    <p>© 2026 The Reading Room | Digital Library</p>
+</footer>
+
+</body>
+</html>

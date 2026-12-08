@@ -1,0 +1,310 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Fines | The Reading Room</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px;
+            font-family: Arial, sans-serif;
+            background: #f7f5f0;
+            color: #292929;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        h1 {
+            color: #57432f;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #777;
+        }
+
+        .nav-links a {
+            margin-left: 15px;
+            color: #70543e;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .summary {
+            display: flex;
+            gap: 18px;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+        }
+
+        .summary-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            min-width: 190px;
+            flex: 1;
+        }
+
+        .summary-card h3 {
+            margin: 0 0 10px;
+            color: #777;
+            font-size: 14px;
+        }
+
+        .summary-card p {
+            margin: 0;
+            font-size: 25px;
+            font-weight: bold;
+            color: #70543e;
+        }
+
+        .message {
+            padding: 14px;
+            border-radius: 8px;
+            margin-bottom: 18px;
+        }
+
+        .success {
+            background: #e1f5e8;
+            color: #176b36;
+        }
+
+        .error {
+            background: #ffe5e5;
+            color: #a32222;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 14px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        th {
+            background: #f5f1eb;
+            color: #57432f;
+        }
+
+        .status {
+            font-weight: bold;
+        }
+
+        .actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 9px 12px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            color: white;
+        }
+
+        .paid-button {
+            background: #287a4b;
+        }
+
+        .waive-button {
+            background: #a45a37;
+        }
+
+        .empty-message {
+            text-align: center;
+            padding: 30px;
+            color: #777;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 25px;
+            color: #70543e;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <header class="header">
+        <div>
+            <h1>Fine Management</h1>
+            <p class="subtitle">
+                View and manage library fines and payment records.
+            </p>
+        </div>
+
+        <nav class="nav-links">
+            <a th:href="@{/admin/dashboard}">Dashboard</a>
+            <a th:href="@{/admin}">Admin Home</a>
+        </nav>
+    </header>
+
+    <div th:if="${success}"
+         class="message success"
+         th:text="${success}">
+    </div>
+
+    <div th:if="${error}"
+         class="message error"
+         th:text="${error}">
+    </div>
+
+    <!-- Summary Cards -->
+    <section class="summary">
+
+        <div class="summary-card">
+            <h3>Total Fines</h3>
+            <p th:text="${#lists.size(fines)}">0</p>
+        </div>
+
+        <div class="summary-card">
+            <h3>Unpaid Fines</h3>
+            <p th:text="${#lists.size(unpaidFines)}">0</p>
+        </div>
+
+    </section>
+
+    <!-- Fines Table -->
+    <div class="table-wrapper">
+
+        <table th:if="${not #lists.isEmpty(fines)}">
+
+            <thead>
+            <tr>
+                <th>Book</th>
+                <th>Member</th>
+                <th>Fine Amount</th>
+                <th>Calculated On</th>
+                <th>Status</th>
+                <th>Paid On</th>
+                <th>Actions</th>
+            </tr>
+            </thead>
+
+            <tbody>
+
+            <tr th:each="fine : ${fines}">
+
+                <td th:text="${fine.issueRecord.book.title}">
+                    Book Title
+                </td>
+
+                <td th:text="${fine.issueRecord.user.fullName}">
+                    Member Name
+                </td>
+
+                <td th:text="${'₹' + fine.amount}">
+                    ₹0
+                </td>
+
+                <td th:text="${#temporals.format(fine.calculatedAt, 'dd MMM yyyy')}">
+                    Calculated Date
+                </td>
+
+                <td>
+                    <span class="status"
+                          th:text="${fine.status}">
+                        UNPAID
+                    </span>
+                </td>
+
+                <td>
+                    <span th:if="${fine.paidAt != null}"
+                          th:text="${#temporals.format(fine.paidAt, 'dd MMM yyyy')}">
+                    </span>
+
+                    <span th:if="${fine.paidAt == null}">-</span>
+                </td>
+
+                <td>
+
+                    <div class="actions"
+                         th:if="${fine.status.name() == 'UNPAID'}">
+
+                        <form th:action="@{/admin/fines/{id}/paid(id=${fine.id})}"
+                              method="post">
+
+                            <button type="submit" class="paid-button">
+                                Mark Paid
+                            </button>
+
+                        </form>
+
+                        <form th:action="@{/admin/fines/{id}/waive(id=${fine.id})}"
+                              method="post">
+
+                            <button type="submit" class="waive-button">
+                                Waive Fine
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                    <span th:if="${fine.status.name() != 'UNPAID'}">
+                        No action available
+                    </span>
+
+                </td>
+
+            </tr>
+
+            </tbody>
+
+        </table>
+
+        <div th:if="${#lists.isEmpty(fines)}"
+             class="empty-message">
+
+            <h3>No fines found!</h3>
+            <p>There are currently no fine records.</p>
+
+        </div>
+
+    </div>
+
+    <a th:href="@{/admin/dashboard}" class="back-link">
+        ← Back to Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,106 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{layouts/main :: commonHead('The Reading Room | Digital Library')}"></head>
+
+<body>
+
+<div class="public-shell">
+
+    <header class="topbar">
+        <a th:href="@{/}" class="brand">
+            <span class="brand-mark">R</span>
+            The Reading Room
+        </a>
+
+        <nav>
+            <a th:href="@{/books}" class="topbar-link">Browse Books</a>
+            <a th:href="@{/login}" class="topbar-link">Login</a>
+            <a th:href="@{/register}" class="topbar-link">Register</a>
+            <a th:href="@{/contact}" class="topbar-link">Contact</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <section class="hero">
+
+            <div class="hero-copy">
+
+                <div class="eyebrow">
+                    <span class="eyebrow-dot"></span>
+                    YOUR CAMPUS DIGITAL LIBRARY
+                </div>
+
+                <h1>
+                    A little more room for
+                    <span>big ideas.</span>
+                </h1>
+
+                <p class="hero-description">
+                    Welcome to The Reading Room, your campus digital library.
+                    Discover books, explore knowledge and start your next
+                    reading journey.
+                </p>
+
+                <a th:href="@{/books}" class="button button-primary">
+                    Explore Books →
+                </a>
+
+                <p class="hero-footnote">
+                    Discover your next favourite book.
+                </p>
+
+            </div>
+
+            <div class="hero-art">
+
+                <div class="art-glow"></div>
+
+                <div class="book-stack">
+
+                    <div class="book book-back">
+                        <span>THE ART OF LEARNING</span>
+                        <strong>Ideas</strong>
+                    </div>
+
+                    <div class="book book-middle">
+                        <span>KNOWLEDGE & GROWTH</span>
+                        <strong>Explore</strong>
+                    </div>
+
+                    <div class="book book-front">
+                        <span>THE READING ROOM</span>
+                        <strong>Read More.</strong>
+                        <i></i>
+                    </div>
+
+                </div>
+
+                <div class="art-caption">
+                    <span class="caption-line"></span>
+                    A WORLD OF KNOWLEDGE
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="welcome-strip">
+            <span class="strip-number">01</span>
+            <p>Every book opens a new possibility.</p>
+            <span class="strip-detail">READ · LEARN · DISCOVER</span>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <span>© 2026 The Reading Room</span>
+        <span>Your Campus Digital Library</span>
+    </footer>
+
+</div>
+
+</body>
+</html>

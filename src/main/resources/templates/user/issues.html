@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Reading Journey | The Reading Room</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+
+<body class="issues-page">
+
+<header class="issues-header">
+    <nav>
+        <h2>The Reading Room</h2>
+        <div>
+            <a th:href="@{/}">Home</a>
+            <a th:href="@{/books}">Browse Books</a>
+            <a th:href="@{/user/issues}">My Issues</a>
+            <a th:href="@{/user/reservations}">Reservations</a>
+            <a th:href="@{/user/fines}">My Fines</a>
+        </div>
+    </nav>
+</header>
+
+<main class="issues-container">
+
+    <section class="issues-hero">
+        <span class="eyebrow">YOUR PERSONAL LIBRARY</span>
+        <h1>My Reading Journey</h1>
+        <p>Keep track of your issued books, due dates and reading history.</p>
+    </section>
+
+    <div th:if="${success}" class="issues-alert issues-success"
+         th:text="${success}"></div>
+
+    <div th:if="${error}" class="issues-alert issues-error"
+         th:text="${error}"></div>
+
+    <section class="issues-section">
+        <div class="issues-section-heading">
+            <div>
+                <span class="eyebrow">CURRENT ACTIVITY</span>
+                <h2>Currently Issued Books</h2>
+            </div>
+        </div>
+
+        <div th:if="${activeIssues.empty}" class="issues-empty">
+            <h3>No books currently issued</h3>
+            <p>Your issued books will appear here.</p>
+            <a th:href="@{/books}" class="issues-button">Explore Books</a>
+        </div>
+
+        <div th:unless="${activeIssues.empty}" class="issues-table-wrapper">
+            <table class="issues-table">
+                <thead>
+                    <tr>
+                        <th>Book</th>
+                        <th>Author</th>
+                        <th>Issue Date</th>
+                        <th>Due Date</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr th:each="issue : ${activeIssues}">
+                        <td class="issues-book-title"
+                            th:text="${issue.book.title}">Book Title</td>
+
+                        <td th:text="${issue.book.author}">Author</td>
+
+                        <td th:text="${#temporals.format(issue.issuedAt, 'dd MMM yyyy')}">
+                            01 Jan 2026
+                        </td>
+
+                        <td th:text="${#temporals.format(issue.dueAt, 'dd MMM yyyy')}">
+                            15 Jan 2026
+                        </td>
+
+                        <td>
+                            <form th:action="@{/user/issues/{id}/return(id=${issue.id})}"
+                                  method="post">
+                                <button type="submit" class="issues-return-button">
+                                    Return Book
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="issues-section">
+        <div class="issues-section-heading">
+            <div>
+                <span class="eyebrow">YOUR RECORD</span>
+                <h2>Issue History</h2>
+            </div>
+        </div>
+
+        <div th:if="${issues.empty}" class="issues-empty">
+            <p>You haven't issued any books yet.</p>
+        </div>
+
+        <div th:unless="${issues.empty}" class="issues-table-wrapper">
+            <table class="issues-table">
+                <thead>
+                    <tr>
+                        <th>Book</th>
+                        <th>Author</th>
+                        <th>Issued On</th>
+                        <th>Due Date</th>
+                        <th>Returned On</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr th:each="issue : ${issues}">
+                        <td class="issues-book-title"
+                            th:text="${issue.book.title}">Book Title</td>
+
+                        <td th:text="${issue.book.author}">Author</td>
+
+                        <td th:text="${#temporals.format(issue.issuedAt, 'dd MMM yyyy')}">
+                            01 Jan 2026
+                        </td>
+
+                        <td th:text="${#temporals.format(issue.dueAt, 'dd MMM yyyy')}">
+                            15 Jan 2026
+                        </td>
+
+                        <td>
+                            <span th:if="${issue.returnedAt != null}"
+                                  th:text="${#temporals.format(issue.returnedAt, 'dd MMM yyyy')}">
+                            </span>
+                            <span th:if="${issue.returnedAt == null}">Not Returned</span>
+                        </td>
+
+                        <td>
+                            <span th:if="${issue.returnedAt == null}"
+                                  class="issues-status issues-active">Issued</span>
+
+                            <span th:if="${issue.returnedAt != null}"
+                                  class="issues-status issues-returned">Returned</span>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <div class="issues-bottom-link">
+        <a th:href="@{/books}">← Browse More Books</a>
+    </div>
+
+</main>
+
+<footer class="issues-footer">
+    <p>© 2026 The Reading Room | Digital Library</p>
+</footer>
+
+</body>
+</html>

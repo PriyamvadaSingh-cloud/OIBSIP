@@ -1,0 +1,83 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${pageTitle}">Book Form</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+
+<header>
+    <nav>
+        <h2>The Reading Room</h2>
+        <div>
+            <a th:href="@{/admin}">Dashboard</a>
+            <a th:href="@{/admin/books}">Manage Books</a>
+            <a th:href="@{/}">Home</a>
+        </div>
+    </nav>
+</header>
+
+<main class="public-shell">
+
+    <h1 th:text="${pageTitle}">Add New Book</h1>
+
+    <form class="admin-form-card" th:object="${bookRequest}"
+          th:action="${bookId != null}
+              ? @{/admin/books/edit/{id}(id=${bookId})}
+              : @{/admin/books}"
+          method="post">
+
+        <label>Book Title</label>
+        <input type="text" th:field="*{title}" required>
+        <p th:errors="*{title}"></p>
+
+        <label>Author</label>
+        <input type="text" th:field="*{author}" required>
+        <p th:errors="*{author}"></p>
+
+        <label>ISBN</label>
+        <input type="text" th:field="*{isbn}" required>
+        <p th:errors="*{isbn}"></p>
+
+        <label>Description</label>
+        <textarea th:field="*{description}" rows="4"></textarea>
+        <p th:errors="*{description}"></p>
+
+        <label>Publisher</label>
+        <input type="text" th:field="*{publisher}">
+        <p th:errors="*{publisher}"></p>
+
+        <label>Publication Year</label>
+        <input type="number" th:field="*{publicationYear}">
+        <p th:errors="*{publicationYear}"></p>
+
+        <label>Category</label>
+        <select th:field="*{categoryId}" required>
+            <option value="">Select Category</option>
+            <option th:each="category : ${categories}"
+                    th:value="${category.id}"
+                    th:text="${category.name}">
+            </option>
+        </select>
+        <p th:errors="*{categoryId}"></p>
+
+        <label>Total Copies</label>
+        <input type="number" th:field="*{totalCopies}" min="1" required>
+        <p th:errors="*{totalCopies}"></p>
+
+        <button type="submit">Save Book</button>
+        <a th:href="@{/admin/books}">Cancel</a>
+
+    </form>
+
+</main>
+
+<footer>
+    <p>© 2026 The Reading Room | Digital Library</p>
+</footer>
+
+</body>
+</html>

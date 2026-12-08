@@ -1,0 +1,188 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Messages | The Reading Room</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+
+<body class="admin-messages-page">
+
+<header class="messages-header">
+    <nav>
+        <h2>The Reading Room</h2>
+        <div>
+            <a th:href="@{/admin/dashboard}">Dashboard</a>
+            <a th:href="@{/admin}">Admin Home</a>
+        </div>
+    </nav>
+</header>
+
+<main class="messages-container">
+
+    <section class="messages-hero">
+        <span class="eyebrow">ADMINISTRATION</span>
+        <h1>Contact Messages</h1>
+        <p>View messages submitted by library visitors and members.</p>
+    </section>
+
+    <div th:if="${success}"
+         class="messages-alert messages-success"
+         th:text="${success}">
+    </div>
+
+    <div th:if="${error}"
+         class="messages-alert messages-error"
+         th:text="${error}">
+    </div>
+
+    <section class="messages-filter">
+
+        <form th:action="@{/admin/messages}" method="get">
+
+            <label for="status">Filter by Status:</label>
+
+            <select name="status" id="status">
+                <option value=""
+                        th:selected="${selectedStatus == null or selectedStatus == ''}">
+                    All Messages
+                </option>
+
+                <option value="NEW"
+                        th:selected="${selectedStatus == 'NEW'}">
+                    New
+                </option>
+
+                <option value="IN_PROGRESS"
+                        th:selected="${selectedStatus == 'IN_PROGRESS'}">
+                    In Progress
+                </option>
+
+                <option value="RESOLVED"
+                        th:selected="${selectedStatus == 'RESOLVED'}">
+                    Resolved
+                </option>
+            </select>
+
+            <button type="submit" class="messages-button">
+                Apply Filter
+            </button>
+
+        </form>
+
+    </section>
+
+    <section class="messages-card">
+
+        <div class="messages-card-heading">
+            <span class="eyebrow">INBOX</span>
+            <h2>Submitted Messages</h2>
+        </div>
+
+        <div class="messages-table-wrapper">
+
+            <table class="messages-table"
+                   th:if="${not #lists.isEmpty(messages)}">
+
+                <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Subject</th>
+                    <th>Message</th>
+                    <th>Submitted On</th>
+                    <th>Status</th>
+                    <th>Update Status</th>
+                </tr>
+                </thead>
+
+                <tbody>
+
+                <tr th:each="item : ${messages}">
+
+                    <td th:text="${item.senderName}">Sender Name</td>
+
+                    <td th:text="${item.senderEmail}">
+                        sender@example.com
+                    </td>
+
+                    <td th:text="${item.subject}">Subject</td>
+
+                    <td class="messages-content"
+                        th:text="${item.message}">
+                        Message content
+                    </td>
+
+                    <td th:text="${#temporals.format(item.submittedAt, 'dd MMM yyyy HH:mm')}">
+                        Submitted Date
+                    </td>
+
+                    <td>
+                        <span class="messages-status"
+                              th:classappend="${' status-' + #strings.toLowerCase(item.status)}"
+                              th:text="${item.status}">
+                            NEW
+                        </span>
+                    </td>
+
+                    <td>
+                        <form class="messages-status-form"
+                              th:action="@{/admin/messages/{id}/status(id=${item.id})}"
+                              method="post">
+
+                            <select name="status" required>
+                                <option value="NEW"
+                                        th:selected="${item.status == 'NEW'}">
+                                    New
+                                </option>
+
+                                <option value="IN_PROGRESS"
+                                        th:selected="${item.status == 'IN_PROGRESS'}">
+                                    In Progress
+                                </option>
+
+                                <option value="RESOLVED"
+                                        th:selected="${item.status == 'RESOLVED'}">
+                                    Resolved
+                                </option>
+                            </select>
+
+                            <button type="submit" class="messages-button">
+                                Update
+                            </button>
+
+                        </form>
+                    </td>
+
+                </tr>
+
+                </tbody>
+            </table>
+
+            <div th:if="${#lists.isEmpty(messages)}"
+                 class="messages-empty">
+
+                <h3>No messages found!</h3>
+                <p>There are currently no messages for this filter.</p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <div class="messages-back-link">
+        <a th:href="@{/admin/dashboard}">← Back to Dashboard</a>
+    </div>
+
+</main>
+
+<footer class="messages-footer">
+    <p>© 2026 The Reading Room | Digital Library</p>
+</footer>
+
+</body>
+</html>

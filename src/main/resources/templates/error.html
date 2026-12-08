@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layouts/public :: layout('Something went wrong', ~{::main})}">
+<main class="error-page">
+    <div class="error-code" th:text="${status} ?: 'Oops'">Oops</div>
+    <h1>We couldn't complete that request.</h1>
+    <p>Please try again or return to the home page.</p>
+    <a class="button button-primary" th:href="@{/}">Back to home</a>
+</main>
+</html>

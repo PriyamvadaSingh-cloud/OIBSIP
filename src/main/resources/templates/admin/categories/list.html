@@ -1,0 +1,110 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Categories | The Reading Room</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body class="admin-list-page">
+
+<header class="admin-list-header">
+    <nav>
+        <h2>The Reading Room</h2>
+        <div>
+            <a th:href="@{/admin}">Dashboard</a>
+            <a th:href="@{/admin/books}">Books</a>
+            <a th:href="@{/admin/categories}">Categories</a>
+            <a th:href="@{/}">Home</a>
+        </div>
+    </nav>
+</header>
+
+<main class="admin-list-container">
+
+    <section class="admin-list-hero">
+        <div>
+            <span class="admin-list-eyebrow">LIBRARY ADMINISTRATION</span>
+            <h1>Manage Categories</h1>
+            <p>Organise and manage your library collection by categories.</p>
+        </div>
+
+        <a class="admin-add-button"
+           th:href="@{/admin/categories/new}">
+            + Add New Category
+        </a>
+    </section>
+
+    <p th:if="${success}" class="message success"
+       th:text="${success}"></p>
+
+    <p th:if="${error}" class="message error"
+       th:text="${error}"></p>
+
+    <section class="admin-list-table-card">
+
+        <span class="admin-list-eyebrow">YOUR COLLECTION</span>
+        <h2>All Categories</h2>
+
+        <div th:if="${categories.empty}" class="admin-list-empty">
+            <h3>No categories found!</h3>
+            <p>Create your first category to organise the library.</p>
+        </div>
+
+        <div th:unless="${categories.empty}" class="admin-list-table-wrapper">
+
+            <table class="admin-list-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Category Name</th>
+                        <th>Description</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr th:each="category : ${categories}">
+                        <td th:text="${category.id}">1</td>
+
+                        <td class="category-name"
+                            th:text="${category.name}">
+                            Fiction
+                        </td>
+
+                        <td th:text="${category.description}">
+                            Fiction books
+                        </td>
+
+                        <td class="category-actions">
+                            <a class="category-edit"
+                               th:href="@{/admin/categories/edit/{id}(id=${category.id})}">
+                                Edit
+                            </a>
+
+                            <form th:action="@{/admin/categories/deactivate/{id}(id=${category.id})}"
+                                  method="post">
+
+                                <button class="category-deactivate"
+                                        type="submit">
+                                    Deactivate
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+        </div>
+
+    </section>
+
+    <footer class="admin-list-footer">
+        © 2026 The Reading Room | Digital Library
+    </footer>
+
+</main>
+
+</body>
+</html>

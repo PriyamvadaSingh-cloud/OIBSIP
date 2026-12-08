@@ -1,0 +1,121 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Browse Books - The Reading Room</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+
+<body>
+
+<header>
+    <nav>
+        <a th:href="@{/}">Home</a>
+        <a th:href="@{/books}">Browse Books</a>
+
+        <span th:if="${#authorization.expression('isAuthenticated()')}">
+            <a th:href="@{/user/issues}">My Issues</a>
+        </span>
+
+        <span th:if="${#authorization.expression('isAnonymous()')}">
+            <a th:href="@{/login}">Login</a>
+            <a th:href="@{/register}">Register</a>
+        </span>
+    </nav>
+</header>
+
+<main class="container">
+
+    <h1>Explore Our Collection</h1>
+
+    <p>Discover books, explore new ideas and find your next favourite read.</p>
+
+    <h2>Available Books</h2>
+
+    <div th:if="${books.empty}">
+        <p>No books are currently available.</p>
+    </div>
+
+    <div th:each="book : ${books.content}" class="book-card">
+
+        <h3 th:text="${book.title}">Book Title</h3>
+
+        <p>
+            Author:
+            <span th:text="${book.author}">Author Name</span>
+        </p>
+
+        <p th:if="${book.publisher != null}">
+            Publisher:
+            <span th:text="${book.publisher}">Publisher</span>
+        </p>
+
+        <p th:if="${book.publicationYear != null}">
+            Published:
+            <span th:text="${book.publicationYear}">Year</span>
+        </p>
+
+        <p>
+            Available Copies:
+            <strong th:text="${book.availableCopies}">0</strong>
+        </p>
+
+        <p>
+            Total Copies:
+            <strong th:text="${book.totalCopies}">0</strong>
+        </p>
+
+        <!-- Issue Book Form -->
+        <div th:if="${book.availableCopies > 0}">
+
+            <form th:if="${#authorization.expression('hasRole(''USER'')')}"
+                  th:action="@{/user/issues/issue}"
+                  method="post">
+
+                <input type="hidden"
+                       name="bookId"
+                       th:value="${book.id}">
+
+                <button type="submit">Issue Book</button>
+            </form>
+
+            <p th:if="${#authorization.expression('isAnonymous()')}">
+                <a th:href="@{/login}">Login</a> to issue this book.
+            </p>
+
+        </div>
+
+        <p th:if="${book.availableCopies == 0}">
+            Currently unavailable.
+        </p>
+
+    </div>
+
+    <!-- Pagination -->
+    <div th:if="${books.totalPages > 1}" class="pagination">
+
+        <a th:if="${books.hasPrevious()}"
+           th:href="@{/books(page=${books.number - 1})}">
+            Previous
+        </a>
+
+        <span>
+            Page
+            <span th:text="${books.number + 1}">1</span>
+            of
+            <span th:text="${books.totalPages}">1</span>
+        </span>
+
+        <a th:if="${books.hasNext()}"
+           th:href="@{/books(page=${books.number + 1})}">
+            Next
+        </a>
+
+    </div>
+
+</main>
+
+</body>
+</html>

@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Reservations | The Reading Room</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+
+<body class="admin-page">
+
+<div class="admin-container">
+
+    <header class="admin-header">
+        <div>
+            <span class="admin-eyebrow">LIBRARY ADMINISTRATION</span>
+            <h1>Reservation Management</h1>
+            <p>Review and manage book reservations submitted by members.</p>
+        </div>
+
+        <a th:href="@{/admin/dashboard}" class="admin-logout">Dashboard</a>
+    </header>
+
+    <div th:if="${success}" class="reservation-message success"
+         th:text="${success}"></div>
+
+    <div th:if="${error}" class="reservation-message error"
+         th:text="${error}"></div>
+
+    <!-- Pending Reservations -->
+    <section class="reservation-section">
+        <h2>Pending Reservations</h2>
+
+        <div class="reservation-table-wrapper">
+            <table th:if="${not #lists.isEmpty(pendingReservations)}">
+                <thead>
+                <tr>
+                    <th>Book</th>
+                    <th>Member</th>
+                    <th>Requested On</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+                </thead>
+
+                <tbody>
+                <tr th:each="reservation : ${pendingReservations}">
+                    <td th:text="${reservation.book.title}">Book</td>
+                    <td th:text="${reservation.user.fullName}">Member</td>
+                    <td th:text="${#temporals.format(reservation.requestedAt, 'dd MMM yyyy')}">Date</td>
+                    <td><span class="reservation-status"
+                              th:text="${reservation.status}">PENDING</span></td>
+                    <td>
+                        <div class="reservation-actions">
+                            <form th:action="@{/admin/reservations/{id}/approve(id=${reservation.id})}"
+                                  method="post">
+                                <button type="submit" class="approve-button">Approve</button>
+                            </form>
+
+                            <form th:action="@{/admin/reservations/{id}/reject(id=${reservation.id})}"
+                                  method="post">
+                                <button type="submit" class="reject-button">Reject</button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+
+            <div th:if="${#lists.isEmpty(pendingReservations)}" class="reservation-empty">
+                No pending reservations.
+            </div>
+        </div>
+    </section>
+
+    <!-- Approved Reservations -->
+    <section class="reservation-section">
+        <h2>Approved Reservations</h2>
+
+        <div class="reservation-table-wrapper">
+            <table th:if="${not #lists.isEmpty(approvedReservations)}">
+                <thead>
+                <tr>
+                    <th>Book</th>
+                    <th>Member</th>
+                    <th>Requested On</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+                </thead>
+
+                <tbody>
+                <tr th:each="reservation : ${approvedReservations}">
+                    <td th:text="${reservation.book.title}">Book</td>
+                    <td th:text="${reservation.user.fullName}">Member</td>
+                    <td th:text="${#temporals.format(reservation.requestedAt, 'dd MMM yyyy')}">Date</td>
+                    <td><span class="reservation-status"
+                              th:text="${reservation.status}">APPROVED</span></td>
+                    <td>
+                        <div class="reservation-actions">
+                            <form th:action="@{/admin/reservations/{id}/ready(id=${reservation.id})}"
+                                  method="post">
+                                <button type="submit" class="ready-button">Mark Ready</button>
+                            </form>
+
+                            <form th:action="@{/admin/reservations/{id}/reject(id=${reservation.id})}"
+                                  method="post">
+                                <button type="submit" class="reject-button">Reject</button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+
+            <div th:if="${#lists.isEmpty(approvedReservations)}" class="reservation-empty">
+                No approved reservations.
+            </div>
+        </div>
+    </section>
+
+    <!-- Ready for Pickup -->
+    <section class="reservation-section">
+        <h2>Ready for Pickup</h2>
+
+        <div class="reservation-table-wrapper">
+            <table th:if="${not #lists.isEmpty(readyReservations)}">
+                <thead>
+                <tr>
+                    <th>Book</th>
+                    <th>Member</th>
+                    <th>Requested On</th>
+                    <th>Status</th>
+                </tr>
+                </thead>
+
+                <tbody>
+                <tr th:each="reservation : ${readyReservations}">
+                    <td th:text="${reservation.book.title}">Book</td>
+                    <td th:text="${reservation.user.fullName}">Member</td>
+                    <td th:text="${#temporals.format(reservation.requestedAt, 'dd MMM yyyy')}">Date</td>
+                    <td><span class="reservation-status"
+                              th:text="${reservation.status}">READY_FOR_PICKUP</span></td>
+                </tr>
+                </tbody>
+            </table>
+
+            <div th:if="${#lists.isEmpty(readyReservations)}" class="reservation-empty">
+                No books are currently ready for pickup.
+            </div>
+        </div>
+    </section>
+
+    <a th:href="@{/admin/dashboard}" class="reservation-back">
+        ← Back to Dashboard
+    </a>
+
+    <footer class="admin-footer">
+        © 2026 The Reading Room | Digital Library
+    </footer>
+
+</div>
+
+</body>
+</html>

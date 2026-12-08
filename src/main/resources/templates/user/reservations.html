@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Reservations | The Reading Room</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+
+<body class="reservations-page">
+
+<header class="reservations-header">
+    <nav>
+        <h2>The Reading Room</h2>
+
+        <div>
+            <a th:href="@{/}">Home</a>
+            <a th:href="@{/books}">Browse Books</a>
+            <a th:href="@{/user/issues}">My Issues</a>
+            <a th:href="@{/user/reservations}">Reservations</a>
+            <a th:href="@{/user/fines}">My Fines</a>
+        </div>
+    </nav>
+</header>
+
+<main class="reservations-container">
+
+    <section class="reservations-hero">
+        <span class="eyebrow">YOUR PERSONAL LIBRARY</span>
+        <h1>My Reservations</h1>
+        <p>Manage your reserved books and track their pickup status.</p>
+    </section>
+
+    <div th:if="${success}"
+         class="reservation-alert reservation-success"
+         th:text="${success}">
+    </div>
+
+    <div th:if="${error}"
+         class="reservation-alert reservation-error"
+         th:text="${error}">
+    </div>
+
+    <section class="reservations-card">
+
+        <div class="reservations-heading">
+            <span class="eyebrow">YOUR BOOK REQUESTS</span>
+            <h2>Reservation History</h2>
+        </div>
+
+        <div class="reservation-empty"
+             th:if="${#lists.isEmpty(reservations)}">
+
+            <h3>No reservations yet!</h3>
+
+            <p>
+                You haven't reserved any books.
+                Browse the catalogue to find your next read.
+            </p>
+
+            <a th:href="@{/books}" class="reservation-button">
+                Browse Books
+            </a>
+        </div>
+
+        <div class="reservation-table-wrapper"
+             th:unless="${#lists.isEmpty(reservations)}">
+
+            <table class="reservation-table">
+
+                <thead>
+                <tr>
+                    <th>Book Title</th>
+                    <th>Author</th>
+                    <th>Requested On</th>
+                    <th>Status</th>
+                    <th>Expiry Date</th>
+                    <th>Action</th>
+                </tr>
+                </thead>
+
+                <tbody>
+                <tr th:each="reservation : ${reservations}">
+
+                    <td class="reservation-book-title"
+                        th:text="${reservation.book.title}">
+                        Book Title
+                    </td>
+
+                    <td th:text="${reservation.book.author}">
+                        Author
+                    </td>
+
+                    <td th:text="${#temporals.format(reservation.requestedAt, 'dd MMM yyyy')}">
+                        Requested Date
+                    </td>
+
+                    <td>
+                        <span class="reservation-status"
+                              th:text="${reservation.status}">
+                            PENDING
+                        </span>
+                    </td>
+
+                    <td>
+                        <span th:if="${reservation.expiresAt != null}"
+                              th:text="${#temporals.format(reservation.expiresAt, 'dd MMM yyyy HH:mm')}">
+                        </span>
+
+                        <span th:if="${reservation.expiresAt == null}">
+                            -
+                        </span>
+                    </td>
+
+                    <td>
+                        <form th:if="${reservation.status.name() == 'READY_FOR_PICKUP'}"
+                              th:action="@{/user/reservations/{id}/fulfill(id=${reservation.id})}"
+                              method="post">
+
+                            <button type="submit" class="reservation-button">
+                                Collect Book
+                            </button>
+
+                        </form>
+
+                        <span th:if="${reservation.status.name() != 'READY_FOR_PICKUP'}"
+                              class="reservation-no-action">
+                            No action available
+                        </span>
+                    </td>
+
+                </tr>
+                </tbody>
+
+            </table>
+        </div>
+
+    </section>
+
+    <div class="reservations-bottom-link">
+        <a th:href="@{/}">← Back to Home</a>
+    </div>
+
+</main>
+
+<footer class="reservations-footer">
+    <p>© 2026 The Reading Room | Digital Library</p>
+</footer>
+
+</body>
+</html>

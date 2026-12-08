@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Fines | The Reading Room</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+
+<body class="fines-page">
+
+<header class="fines-header">
+    <nav>
+        <h2>The Reading Room</h2>
+        <div>
+            <a th:href="@{/}">Home</a>
+            <a th:href="@{/books}">Browse Books</a>
+            <a th:href="@{/user/issues}">My Issues</a>
+            <a th:href="@{/user/reservations}">Reservations</a>
+            <a th:href="@{/user/fines}">My Fines</a>
+        </div>
+    </nav>
+</header>
+
+<main class="fines-container">
+
+    <section class="fines-hero">
+        <span class="eyebrow">YOUR ACCOUNT</span>
+        <h1>My Fines</h1>
+        <p>View your library fines and keep track of your payment status.</p>
+    </section>
+
+    <div th:if="${success}"
+         class="fines-alert fines-success"
+         th:text="${success}">
+    </div>
+
+    <div th:if="${error}"
+         class="fines-alert fines-error"
+         th:text="${error}">
+    </div>
+
+    <section class="fines-card">
+
+        <div class="fines-heading">
+            <span class="eyebrow">PAYMENT RECORD</span>
+            <h2>My Fine History</h2>
+        </div>
+
+        <div class="fines-empty"
+             th:if="${#lists.isEmpty(fines)}">
+
+            <h3>No fines found!</h3>
+            <p>You currently have no library fines.</p>
+
+            <a th:href="@{/books}" class="fines-button">
+                Browse Books
+            </a>
+        </div>
+
+        <div class="fines-table-wrapper"
+             th:unless="${#lists.isEmpty(fines)}">
+
+            <table class="fines-table">
+
+                <thead>
+                <tr>
+                    <th>Book Title</th>
+                    <th>Fine Amount</th>
+                    <th>Calculated On</th>
+                    <th>Payment Status</th>
+                    <th>Paid On</th>
+                </tr>
+                </thead>
+
+                <tbody>
+                <tr th:each="fine : ${fines}">
+
+                    <td class="fine-book-title"
+                        th:text="${fine.issueRecord.book.title}">
+                        Book Title
+                    </td>
+
+                    <td class="fine-amount"
+                        th:text="${'₹' + fine.amount}">
+                        ₹0
+                    </td>
+
+                    <td th:text="${#temporals.format(fine.calculatedAt, 'dd MMM yyyy')}">
+                        Calculated Date
+                    </td>
+
+                    <td>
+                        <span class="fine-status"
+                              th:text="${fine.status}">
+                            UNPAID
+                        </span>
+                    </td>
+
+                    <td>
+                        <span th:if="${fine.paidAt != null}"
+                              th:text="${#temporals.format(fine.paidAt, 'dd MMM yyyy')}">
+                        </span>
+
+                        <span th:if="${fine.paidAt == null}">-</span>
+                    </td>
+
+                </tr>
+                </tbody>
+
+            </table>
+        </div>
+
+    </section>
+
+    <div class="fines-bottom-link">
+        <a th:href="@{/}">← Back to Home</a>
+    </div>
+
+</main>
+
+<footer class="fines-footer">
+    <p>© 2026 The Reading Room | Digital Library</p>
+</footer>
+
+</body>
+</html>

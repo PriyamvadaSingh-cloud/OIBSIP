@@ -1,0 +1,116 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | The Reading Room</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+
+<body class="admin-page">
+
+<div class="admin-container">
+
+    <header class="admin-header">
+        <div>
+            <span class="admin-eyebrow">THE READING ROOM</span>
+            <h1>Admin Dashboard</h1>
+            <p>Welcome to your library administration panel.</p>
+        </div>
+
+        <a th:href="@{/logout}" class="admin-logout">Logout</a>
+    </header>
+
+    <section class="admin-section">
+        <div class="admin-section-heading">
+            <span class="admin-eyebrow">AT A GLANCE</span>
+            <h2>Library Overview</h2>
+            <p>Monitor your library's key statistics.</p>
+        </div>
+
+        <div class="admin-stats-grid">
+
+            <div class="admin-stat-card">
+                <span class="admin-stat-label">Total Books</span>
+                <strong th:text="${totalBooks}">0</strong>
+                <span class="admin-stat-note">Books in the library</span>
+            </div>
+
+            <div class="admin-stat-card">
+                <span class="admin-stat-label">Total Members</span>
+                <strong th:text="${totalMembers}">0</strong>
+                <span class="admin-stat-note">Registered members</span>
+            </div>
+
+            <div class="admin-stat-card">
+                <span class="admin-stat-label">Pending Reservations</span>
+                <strong th:text="${pendingReservations}">0</strong>
+                <span class="admin-stat-note">Awaiting review</span>
+            </div>
+
+            <div class="admin-stat-card">
+                <span class="admin-stat-label">Approved Reservations</span>
+                <strong th:text="${approvedReservations}">0</strong>
+                <span class="admin-stat-note">Approved requests</span>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="admin-section">
+        <div class="admin-section-heading">
+            <span class="admin-eyebrow">ADMINISTRATION</span>
+            <h2>Library Management</h2>
+            <p>Manage books, members and library activities.</p>
+        </div>
+
+        <div class="admin-management-grid">
+
+            <article class="admin-management-card">
+                <div class="admin-card-number">01</div>
+                <h3>Manage Books</h3>
+                <p>Add new books, update book details and manage availability.</p>
+                <a th:href="@{/admin/books}">Manage Books <span>→</span></a>
+            </article>
+
+            <article class="admin-management-card">
+                <div class="admin-card-number">02</div>
+                <h3>Manage Categories</h3>
+                <p>Create, edit and manage library book categories.</p>
+                <a th:href="@{/admin/categories}">Manage Categories <span>→</span></a>
+            </article>
+
+            <article class="admin-management-card">
+                <div class="admin-card-number">03</div>
+                <h3>Reservations</h3>
+                <p>Review reservations and manage book collection requests.</p>
+                <a th:href="@{/admin/reservations}">View Reservations <span>→</span></a>
+            </article>
+
+            <article class="admin-management-card">
+                <div class="admin-card-number">04</div>
+                <h3>Fine Management</h3>
+                <p>View unpaid fines, manage payments and waive fines.</p>
+                <a th:href="@{/admin/fines}">Manage Fines <span>→</span></a>
+            </article>
+
+            <article class="admin-management-card">
+                <div class="admin-card-number">05</div>
+                <h3>Contact Messages</h3>
+                <p>Read visitor messages and manage their status.</p>
+                <a th:href="@{/admin/messages}">View Messages <span>→</span></a>
+            </article>
+
+        </div>
+    </section>
+
+    <footer class="admin-footer">
+        © 2026 The Reading Room | Digital Library Management System
+    </footer>
+
+</div>
+
+</body>
+</html>

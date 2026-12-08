@@ -1,0 +1,63 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Category Form | The Reading Room</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+
+<header>
+    <nav>
+        <h2>The Reading Room</h2>
+        <div>
+            <a th:href="@{/admin}">Dashboard</a>
+            <a th:href="@{/admin/categories}">Categories</a>
+            <a th:href="@{/}">Home</a>
+        </div>
+    </nav>
+</header>
+
+<main class="public-shell">
+
+    <h1 th:text="${categoryId != null ? 'Edit Category' : 'Add New Category'}">
+        Add New Category
+    </h1>
+
+    <p th:if="${error}" th:text="${error}"></p>
+
+    <form class="admin-form-card"
+          th:object="${categoryRequest}"
+          th:action="${categoryId != null}
+              ? @{/admin/categories/edit/{id}(id=${categoryId})}
+              : @{/admin/categories}"
+          method="post">
+
+        <label>Category Name</label>
+        <input type="text"
+               th:field="*{name}"
+               placeholder="Enter category name"
+               required>
+        <p th:errors="*{name}"></p>
+
+        <label>Description</label>
+        <textarea th:field="*{description}"
+                  rows="4"
+                  placeholder="Enter category description"></textarea>
+        <p th:errors="*{description}"></p>
+
+        <button type="submit">Save Category</button>
+        <a th:href="@{/admin/categories}">Cancel</a>
+
+    </form>
+
+</main>
+
+<footer>
+    <p>© 2026 The Reading Room | Digital Library</p>
+</footer>
+
+</body>
+</html>
