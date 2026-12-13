@@ -1,48 +1,160 @@
-# Digital Library Management System
+﻿# The Reading Room – Digital Library Management System
 
-Phase 1 establishes the Spring Boot application foundation. The database schema and library features will be added in later phases.
+A web-based Digital Library Management System developed using Java, Spring Boot, MySQL, Thymeleaf, HTML, CSS and JavaScript.
 
-## Requirements
+## Features
 
-- Java 17
+### Authentication and Security
+- User registration and login
+- Password encryption using BCrypt
+- Role-based access control for Admin and User
+- Protected admin and user routes
+
+### Admin Module
+- Admin dashboard
+- Add, view, edit and deactivate books
+- Manage book categories
+- Manage book reservations
+- Manage fines
+- View and update contact messages
+
+### User Module
+- Browse the book catalogue
+- Issue and return books
+- View issued books and due dates
+- View reservation records
+- View fine records
+- Submit contact messages
+
+### Library Management
+- Book availability tracking
+- Issue and return management
+- Reservation management
+- Fine calculation
+- Contact message management
+
+## Technology Stack
+
+- Backend: Java 17, Spring Boot 3.5.7
+- Frontend: HTML, CSS, JavaScript, Thymeleaf
+- Database: MySQL 8
+- ORM: Spring Data JPA, Hibernate
+- Security: Spring Security, BCrypt
+- Build Tool: Maven
+
+## Prerequisites
+
+Install the following before running the project:
+
+- Java JDK 17
 - Maven 3.6.3 or later
-- MySQL Server 8.0.46
+- MySQL Server 8.0 or later
+- Git
 
-Spring Boot 3.5.7 supports Java 17. Its managed MySQL Connector/J 9.x driver supports MySQL Server 8.0, including 8.0.46.
+## Database Configuration
 
-## Configure MySQL
-
-Create the development database in MySQL:
+1. Start your MySQL server.
+2. Create the database:
 
 ```sql
-CREATE DATABASE digital_library CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+CREATE DATABASE digital_library;
 ```
 
-In the VS Code PowerShell terminal, set the connection values before starting the application. Replace the sample username and password with your MySQL credentials:
+3. Configure the database password as a Windows environment variable named `DB_PASSWORD`.
+
+In PowerShell, for the current terminal session:
 
 ```powershell
-$env:DB_URL = "jdbc:mysql://localhost:3306/digital_library?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC"
-$env:DB_USERNAME = "root"
-$env:DB_PASSWORD = "your-mysql-password"
+$env:DB_PASSWORD = "your_mysql_password"
 ```
 
-These environment variables apply to that terminal session. The application defaults to the local `digital_library` database and `root` with an empty password when variables are not set.
+Replace the sample value with your own local MySQL password.
 
-## Run from VS Code
+The application uses the local MySQL database `digital_library` and username `root`.
 
-Open this project folder in VS Code, open **Terminal > New Terminal**, and run:
+The database schema must be prepared before starting the application.
+Import the provided `digital_library_schema.sql` file into MySQL Workbench to create the required database tables.
 
-```powershell
-java -version
-mvn -version
-mvn test
+
+### Application Configuration
+
+1. Navigate to `src/main/resources/`.
+2. Copy `application.properties.example` and rename the copied file to `application.properties`.
+3. Set the `DB_PASSWORD` environment variable to your local MySQL password.
+4. Do not commit `application.properties` or expose database credentials on GitHub.
+
+The `application.properties` file is intentionally excluded from version control.
+
+
+## Run the Application
+
+Clone the repository:
+
+```bash
+git clone https://github.com/PriyamvadaSingh-cloud/OIBSIP.git
+```
+
+Open the project directory:
+
+```bash
+cd OIBSIP
+```
+
+Run the application:
+
+```bash
 mvn spring-boot:run
 ```
 
-When startup completes, open <http://localhost:8080/>. Spring Boot's startup log should include a successful Hikari connection-pool initialization and a `Started DigitalLibraryApplication` message. If MySQL is not running or the credentials/database are incorrect, startup fails with a database connection error; check the MySQL service, database name, and environment variables.
+Open your browser:
 
-Flyway is enabled, but Phase 1 intentionally contains no database migration because no domain schema is introduced yet. JPA schema generation is disabled.
+http://localhost:8080/
 
-## Phase 1 security note
+## Project Structure
 
-The public landing page and static assets are accessible without authentication. Other routes require authentication. Until Phase 2 adds persisted accounts and the custom login flow, Spring Security supplies its temporary generated development account and prints the generated password in the application startup log. Do not use that temporary account setup in production.
+```text
+src/
+├── main/
+│   ├── java/com/library/digital/
+│   │   ├── config/
+│   │   ├── controller/
+│   │   ├── dto/
+│   │   ├── entity/
+│   │   ├── repository/
+│   │   └── service/
+│   └── resources/
+│       ├── static/
+│       │   ├── css/
+│       │   └── js/
+│       └── templates/
+│           ├── admin/
+│           ├── auth/
+│           ├── books/
+│           ├── layouts/
+│           └── user/
+└── test/
+```
+
+## Testing
+
+Run the automated tests:
+
+```bash
+mvn test
+```
+
+The application has also been manually tested for authentication, role-based access, book management, issue management, user pages, admin pages and contact messages.
+
+## Security Note
+
+- Never commit database passwords or secret credentials.
+- Keep local configuration files out of version control.
+- Do not publish private account credentials.
+
+## Author
+
+Priyamvada Singh
+
+## Project
+
+The Reading Room – Digital Library Management System
